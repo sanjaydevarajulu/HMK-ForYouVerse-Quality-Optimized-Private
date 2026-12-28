@@ -1,8 +1,10 @@
 # Her Magical Kingdom / For You Verse — Project Guide and Status
 
 **Date:** 21 December 2026  
+**Updated:** 28 December 2026  
 **Edition:** Private quality candidate (Supabase edition)  
 **Hosted Supabase project:** `axmjfouokciakybyfivl` (`https://axmjfouokciakybyfivl.supabase.co`, region `ap-northeast-2`, Free/Nano plan)  
+**GitHub repository:** `https://github.com/sanjaydevarajulu/HMK-ForYouVerse-Quality-Optimized-Private` (public; `main` tracks `origin/main`)  
 **Release state:** **HOLD / NO-GO**. Hosted backend configuration is in progress; no public deployment has been performed.
 
 > This document explains how the project works, what was changed for the Supabase migration, what has been completed on the hosted project, and what remains. It intentionally contains no database password, service-role key, receipt secret, or private question text. Real secrets exist only in ignored local files or the Supabase dashboard.
@@ -273,7 +275,7 @@ The old Firebase configuration and Firebase server code (`server/cloud.mjs`, Fir
 
 ## 8. Changes made so far
 
-The workspace is not a git repository on this machine, so there is no commit history to diff. The following reflects the current on-disk state and the hosted work performed in this session.
+The workspace is now a Git repository on branch `main` (initialized 28 December 2026). The initial commit `93433f0` ("Initial commit: Supabase edition with project documentation", 429 files) was pushed to the public GitHub repository `sanjaydevarajulu/HMK-ForYouVerse-Quality-Optimized-Private`; `main` tracks `origin/main`. Ignored files (`.env.supabase.local`, `hmk-owner-login.local`, `private/`, `build/`, `node_modules/`) were not committed. The following reflects the current on-disk state and the hosted work performed.
 
 ### A. Supabase backend migration in the repository (earlier work)
 
@@ -330,7 +332,7 @@ Project `axmjfouokciakybyfivl` already existed (org `sanjay`; existing tables `a
      - `questions/%` rows = `170`
      - rows with matching `bankVersion` = `170`
      - forbidden `solutions/%` or `users/%` rows = `0`
-   - No owner/invite documents have been seeded yet because there is no Auth user UID yet (`auth.users` count is 0).
+   - Owner role and invitation documents were seeded later (see item 8); player invitations remain to be tested.
 
 4. **Auth settings checked/updated**
    - User signups: enabled
@@ -373,6 +375,16 @@ Project `axmjfouokciakybyfivl` already existed (org `sanjay`; existing tables `a
      - Browser flows: owner email/password login + `/admin/` health, sign-up auto-confirm, Google OAuth PKCE, connecting Google to existing account, Google-only user setting password, password recovery screen/update, remember-me storage
    - This harness was **local validation only**; it did not access or mutate the hosted Supabase project.
 
+8. **Hosted owner account and owner documents (28 December 2026)**
+   - Created the owner Auth user through the hosted `/auth/v1/signup` endpoint (signups enabled, auto-confirm on). The owner email is a personal Gmail account and is intentionally not repeated in this public document.
+   - Owner Auth UID: `71a6cd8d-2b0e-410a-9d90-7718a92aba6b`; dashboard shows the user as confirmed, and hosted password sign-in plus `/auth/v1/user` returned `200` with matching UID and `authenticated` role.
+   - The initial owner password is stored only in the ignored local file `hmk-owner-login.local` (matches `*.local`; never committed or documented here). The owner can change it after signing in.
+   - Seeded `invited/71a6cd8d-2b0e-410a-9d90-7718a92aba6b` (`{"enabled":true}`) and `roles/71a6cd8d-2b0e-410a-9d90-7718a92aba6b` (`{"active":true,"role":"owner"}`) via the hosted SQL Editor; the verification query returned both rows.
+   - No player invitation is seeded yet.
+
+9. **Network note for hosted checks from this machine**
+   - Local DNS for `*.supabase.co` returned `202.83.24.75`, which fails TLS from Node/PowerShell on this network, while Cloudflare DoH resolved the same hostname to Cloudflare IPs (`172.64.149.246`, `104.18.38.10`) and the shared browser reached it normally. The hosted sign-in verification used a DoH-resolved connection; use the browser or a working resolver for hosted checks from this network.
+
 ---
 
 ## 9. Current status matrix
@@ -387,11 +399,12 @@ Project `axmjfouokciakybyfivl` already existed (org `sanjay`; existing tables `a
 | Email/password provider | DONE | Enabled, min length 6, autoconfirm on |
 | Manual linking | DONE | Enabled |
 | Google OAuth provider | BLOCKED | Needs Google Cloud OAuth client ID/secret entered in Supabase Google provider |
-| Owner account | PENDING | No Auth users yet; owner must be created in Auth dashboard or sign up once app runs |
-| Owner role + invitation docs | PENDING | Need owner Auth UID, then seed `roles/<uid>` + `invited/<uid>` |
+| Owner account | DONE | Created and auto-confirmed (`71a6cd8d-2b0e-410a-9d90-7718a92aba6b`); hosted password sign-in verified; local login saved in ignored `hmk-owner-login.local` |
+| Owner role + invitation docs | PARTIAL | Owner `roles/<uid>` and `invited/<uid>` seeded and verified; player invitations pending |
 | `.env.supabase.local` | PARTIAL | URL, publishable key, receipt secret, origin ready; DB password placeholder only |
 | Hosted-backed local server (`npm run start:supabase`) | BLOCKED | Requires real DB password in `.env.supabase.local` |
-| Hosted browser/API live smoke tests | PENDING | Blocked on owner account + DB password; Google/email delivery untested live |
+| Hosted browser/API live smoke tests | PENDING | Owner Auth sign-in verified; API/browser smoke blocked on DB password; Google/email delivery untested live |
+| Git repository / GitHub | DONE | `main` at `93433f0` pushed to public GitHub repo; later status-doc update committed on top |
 | Email templates/SMTP delivery | NOT TESTED | Confirm email currently off; default Supabase email delivery limited |
 | Hosted Pages Function deployment | NOT DONE / HOLD | Deployment remains NO-GO; no public launch |
 | Production release | HOLD / NO-GO | Per README/quality docs; owner approval required |
@@ -401,6 +414,8 @@ Project `axmjfouokciakybyfivl` already existed (org `sanjay`; existing tables `a
 ## 10. How to finish configuration and run locally
 
 ### 10.1 Owner account
+
+> Completed on the hosted project on 28 December 2026: owner UID `71a6cd8d-2b0e-410a-9d90-7718a92aba6b`; initial credentials are in ignored local file `hmk-owner-login.local`. The steps below are retained for reference or if the account ever needs recreation.
 
 1. Open Supabase **Authentication → Users → Add user → Create new user**.
 2. Enter the owner email and a strong password, keep **Auto confirm user** checked, and create.
@@ -422,6 +437,8 @@ DATABASE_URL=postgresql://postgres.axmjfouokciakybyfivl:<URL-ENCODED-PASSWORD>@a
 Environment validation can be checked without printing secrets with the project's own scripts after filling it.
 
 ### 10.3 Seed owner role and invitations
+
+> The owner's `invited/<uid>` and `roles/<uid>` documents are already seeded on the hosted project via the SQL Editor (28 December 2026). Use the commands below when the DB password is available, or the SQL Editor alternative for additional player invitations.
 
 With the DB password in place and the owner UID known:
 
@@ -519,6 +536,8 @@ Current known results:
 - `npm test` — PASS (all suites)
 - `node tools/supabase-seed.mjs validate` — PASS (`Validated 170 question documents against the pinned private bank.`)
 - Hosted SQL checks — 170 rows, 170 questions, 170 versioned, 0 forbidden; RLS on, 0 policies, anon/auth denied, service_role allowed
+- Hosted owner docs — `invited/71a6cd8d-2b0e-410a-9d90-7718a92aba6b` and `roles/71a6cd8d-2b0e-410a-9d90-7718a92aba6b` present and verified via SQL Editor
+- Hosted owner Auth — password sign-in and `/auth/v1/user` returned `200`, UID matched, email confirmed, role `authenticated`; dashboard Users list shows the owner
 - Hosted REST anonymous `hmk_docs` read — 401 `42501 permission denied` (expected)
 - Earlier local live integration harness — `ALL LIVE INTEGRATION CHECKS PASSED`
 
@@ -526,13 +545,13 @@ Current known results:
 
 ## 12. Remaining handoff checklist
 
-1. **Create owner Auth account** in Supabase → copy owner UID.
-2. **Fill real URL-encoded DB password** in `.env.supabase.local` (replace `REPLACE_WITH_URL_ENCODED_DATABASE_PASSWORD`).
-3. **Seed owner + invitations** (`tools/supabase-seed.mjs` or SQL Editor), then verify owner admin access and recent-auth rule.
+1. ~~**Create owner Auth account**~~ — DONE (`71a6cd8d-2b0e-410a-9d90-7718a92aba6b`); login is in ignored `hmk-owner-login.local`.
+2. **Fill real URL-encoded DB password** in `.env.supabase.local` (replace `REPLACE_WITH_URL_ENCODED_DATABASE_PASSWORD`). Do it locally, not in chat.
+3. **Owner docs seeded** — DONE via SQL Editor (`invited/<uid>` + `roles/<uid>`). Remaining: add a test player invitation when ready, then verify admin access and recent-auth rule on the hosted-backed server.
 4. **Enable Google OAuth** with Google Cloud client ID/secret in Supabase Google provider; test sign-in + linking.
 5. **Run hosted-backed smoke tests** locally via `npm run start:supabase`; create a test player invitation, verify revoke/invite behavior.
 6. **Verify Supabase Auth email delivery** (confirmation/reset) with real inbox if needed; confirm address settings/templates/rate limits.
-7. **Obtain explicit approval before any deployment**; keep release HOLD/NO-GO until then. Never commit `.env.supabase.local` or any server secret.
+7. **Obtain explicit approval before any deployment**; keep release HOLD/NO-GO until then. Never commit `.env.supabase.local`, `hmk-owner-login.local`, or any server secret.
 
 ---
 
