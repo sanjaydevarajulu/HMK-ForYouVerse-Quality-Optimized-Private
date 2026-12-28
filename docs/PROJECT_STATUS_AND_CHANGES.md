@@ -350,11 +350,11 @@ Project `axmjfouokciakybyfivl` already existed (org `sanjay`; existing tables `a
      - `SUPABASE_URL=https://axmjfouokciakybyfivl.supabase.co`
      - `SUPABASE_ANON_KEY=<publishable key from dashboard; not repeated here>`
      - `DATABASE_URL` pointing to transaction pooler:
-       `aws-0-ap-northeast-2.pooler.supabase.com:6543` with user `postgres.axmjfouokciakybyfivl` and placeholder password `REPLACE_WITH_URL_ENCODED_DATABASE_PASSWORD`
+       `aws-0-ap-northeast-2.pooler.supabase.com:6543` with user `postgres.axmjfouokciakybyfivl`; the URL-encoded database password is stored only in this ignored file and is not recorded here
      - generated 64-character `RECEIPT_SECRET` (not displayed)
      - `ORIGIN=http://127.0.0.1:3131`
    - Environment validation function passes on this file; seed validation passes.
-   - Database password remains a placeholder pending input from the owner.
+   - Database password was supplied by the owner directly in the ignored local file; the transaction-pooler connection was verified against the hosted database.
 
 6. **Hosted read checks**
    - `GET /auth/v1/settings` returned `200`; `external.email: true`, `external.google: false`, `disable_signup: false`, `mailer_autoconfirm: true`.
@@ -383,7 +383,29 @@ Project `axmjfouokciakybyfivl` already existed (org `sanjay`; existing tables `a
    - No player invitation is seeded yet.
 
 9. **Network note for hosted checks from this machine**
-   - Local DNS for `*.supabase.co` returned `202.83.24.75`, which fails TLS from Node/PowerShell on this network, while Cloudflare DoH resolved the same hostname to Cloudflare IPs (`172.64.149.246`, `104.18.38.10`) and the shared browser reached it normally. The hosted sign-in verification used a DoH-resolved connection; use the browser or a working resolver for hosted checks from this network.
+   - Local DNS for `*.supabase.co` returned `202.83.24.75`, which fails TLS from Node/PowerShell on this network, while Cloudflare DoH resolved the same hostname to Cloudflare IPs (`172.64.149.246`, `104.18.38.10`) and the shared browser reached it normally. Hosted checks used a temporary DoH-resolving preload / Chrome resolver rule outside the repo; production code was not changed.
+
+10. **Hosted-backed live smoke tests (28 December 2026)**
+   - Connected to hosted Postgres through the transaction pooler and verified:
+     - `hmk_docs` has 172 rows: 170 `questions/*`, 1 `roles/*` (owner), 1 `invited/*` (owner), 0 `solutions/*` or `users/*`
+     - legacy tables `apology_responses`, `date_responses`, and `hmk_docs` all present
+     - owner `invited/<uid>` = `{"enabled":true}` and `roles/<uid>` = `{"active":true,"role":"owner"}`
+   - Started the Supabase-backed local server with `tools/supabase-dev.mjs` (same `server/supabase-local.mjs` + `/api/v1` contract) backed by the hosted project, using a temporary preload for the DNS issue above.
+   - API checks passed:
+     - static `/`, `/play/`, `/admin/` served `200`
+     - unauthenticated `/session` → `401`; foreign `Origin` → `403`; unexpected query → `403`
+     - owner hosted Auth password sign-in and server-side GoTrue token validation → `/session` `200`, admin `health` → `200 ok:true`
+     - throwaway player signup (auto-confirmed), uninvited `/session` → `403`, invited `/session` → `200`; non-owner admin → `403`; owner admin `view` of the invited player → `200`
+     - invited player journey create (`B`, revision `1`), idempotent replay (`replay:true`), receipt via `commands/<id>`, changed journey conflict, `entrance/seen` revision `2`, stale revision → `409`, `resume` `200`
+     - revoking the test player invitation made `/session` and command replay return `403`
+     - test player auth user and all test-owned documents were deleted; final DB counts: 172 docs, 0 user docs, 1 invitation, 1 role, 170 questions
+   - Note: today is 2026-12-28, before the 2027-01-01 journey start, so `/session` returns `day:-3` and stage-gated writes (e.g. a day-1 checkpoint) correctly reject with `400` prelaunch. Full day/answer/memory flows need the launch date or a test clock; they were covered by the earlier local harness.
+   - Real Chrome (headless Playwright) with the bundled Supabase client passed:
+     - owner email/password sign-in through hosted Supabase Auth, welcome screen, and persisted session
+     - `/admin/` `Authorized owner` health via the hosted-backed API
+     - session restored on `/play/` with the `Enter the Kingdom` button
+     - no page errors
+   - No secrets were printed or committed; the temporary test scripts live outside the repo.
 
 ---
 
@@ -401,10 +423,10 @@ Project `axmjfouokciakybyfivl` already existed (org `sanjay`; existing tables `a
 | Google OAuth provider | BLOCKED | Needs Google Cloud OAuth client ID/secret entered in Supabase Google provider |
 | Owner account | DONE | Created and auto-confirmed (`71a6cd8d-2b0e-410a-9d90-7718a92aba6b`); hosted password sign-in verified; local login saved in ignored `hmk-owner-login.local` |
 | Owner role + invitation docs | PARTIAL | Owner `roles/<uid>` and `invited/<uid>` seeded and verified; player invitations pending |
-| `.env.supabase.local` | PARTIAL | URL, publishable key, receipt secret, origin ready; DB password placeholder only |
-| Hosted-backed local server (`npm run start:supabase`) | BLOCKED | Requires real DB password in `.env.supabase.local` |
-| Hosted browser/API live smoke tests | PENDING | Owner Auth sign-in verified; API/browser smoke blocked on DB password; Google/email delivery untested live |
-| Git repository / GitHub | DONE | `main` at `93433f0` pushed to public GitHub repo; later status-doc update committed on top |
+| `.env.supabase.local` | DONE (local only) | Hosted URL, publishable key, receipt secret, origin, DB password all configured in ignored file; connection verified |
+| Hosted-backed local server (`npm run start:supabase`) | PASS | Started against hosted Postgres + hosted Auth; DNS workaround used on this network only |
+| Hosted browser/API live smoke tests | PASS | Owner Auth/API/UI, invite gate, journey/replay/conflict/receipt, admin health/view, revoke; test player cleaned up. Day-gated flows await launch date; Google/email delivery untested live |
+| Git repository / GitHub | DONE | `main` at `e3ba1af` pushed to public GitHub repo; later status-doc update committed on top |
 | Email templates/SMTP delivery | NOT TESTED | Confirm email currently off; default Supabase email delivery limited |
 | Hosted Pages Function deployment | NOT DONE / HOLD | Deployment remains NO-GO; no public launch |
 | Production release | HOLD / NO-GO | Per README/quality docs; owner approval required |
@@ -539,6 +561,8 @@ Current known results:
 - Hosted owner docs — `invited/71a6cd8d-2b0e-410a-9d90-7718a92aba6b` and `roles/71a6cd8d-2b0e-410a-9d90-7718a92aba6b` present and verified via SQL Editor
 - Hosted owner Auth — password sign-in and `/auth/v1/user` returned `200`, UID matched, email confirmed, role `authenticated`; dashboard Users list shows the owner
 - Hosted REST anonymous `hmk_docs` read — 401 `42501 permission denied` (expected)
+- Hosted-backed API smoke (28 December 2026) — PASS: owner Auth/API/admin, invite gate, journey/replay/conflict/receipt, admin view, revoke, cleanup verified
+- Hosted-backed browser smoke (28 December 2026) — PASS: real Chrome owner login through hosted Supabase Auth, `/admin/` authorized health, `/play/` session restore, no page errors
 - Earlier local live integration harness — `ALL LIVE INTEGRATION CHECKS PASSED`
 
 ---
@@ -546,10 +570,10 @@ Current known results:
 ## 12. Remaining handoff checklist
 
 1. ~~**Create owner Auth account**~~ — DONE (`71a6cd8d-2b0e-410a-9d90-7718a92aba6b`); login is in ignored `hmk-owner-login.local`.
-2. **Fill real URL-encoded DB password** in `.env.supabase.local` (replace `REPLACE_WITH_URL_ENCODED_DATABASE_PASSWORD`). Do it locally, not in chat.
-3. **Owner docs seeded** — DONE via SQL Editor (`invited/<uid>` + `roles/<uid>`). Remaining: add a test player invitation when ready, then verify admin access and recent-auth rule on the hosted-backed server.
+2. ~~**Fill real URL-encoded DB password** in `.env.supabase.local`~~ — DONE locally; hosted DB connection verified; password not recorded in repo.
+3. ~~**Owner docs seeded**~~ — DONE via SQL Editor (`invited/<uid>` + `roles/<uid>`). Player invitations can be added with `tools/supabase-seed.mjs` or SQL when needed.
 4. **Enable Google OAuth** with Google Cloud client ID/secret in Supabase Google provider; test sign-in + linking.
-5. **Run hosted-backed smoke tests** locally via `npm run start:supabase`; create a test player invitation, verify revoke/invite behavior.
+5. ~~**Run hosted-backed smoke tests**~~ — DONE (API + real browser, 28 December 2026); day/answer/memory flows remain date-gated until 2027-01-01 or a test clock.
 6. **Verify Supabase Auth email delivery** (confirmation/reset) with real inbox if needed; confirm address settings/templates/rate limits.
 7. **Obtain explicit approval before any deployment**; keep release HOLD/NO-GO until then. Never commit `.env.supabase.local`, `hmk-owner-login.local`, or any server secret.
 
@@ -580,7 +604,8 @@ Current known results:
 | `tests/domain-origin.mjs` | Synthetic origin/project/503 boundary tests |
 | `docs/SUPABASE_MIGRATION.md` | Detailed Supabase migration/setup guide |
 | `docs/PROJECT_STATUS_AND_CHANGES.md` | This project guide and status document |
-| `.env.supabase.local` (ignored, local only) | Real local configuration; currently has DB password placeholder |
+| `.env.supabase.local` (ignored, local only) | Real local configuration, including DB password; never commit |
+| `hmk-owner-login.local` (ignored, local only) | Owner email/password/UID note for local sign-in; never commit |
 
 ---
 
