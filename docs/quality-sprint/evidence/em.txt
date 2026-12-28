@@ -1,0 +1,3 @@
+PASS emulator 48 denied direct operations
+PASS isolated REST transactions, ordered trials, answer replay, encrypted profile restore into second emulator namespace
+

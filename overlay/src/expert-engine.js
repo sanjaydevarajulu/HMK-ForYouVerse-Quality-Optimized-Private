@@ -1,0 +1,6 @@
+export const N=8, DIR=[1,2,4,8], DX=[0,1,0,-1], DY=[-1,0,1,0];
+export const rot=(v,k=1)=>{k=((k%4)+4)%4;return ((v<<k)|(v>>(4-k)))&15};
+export function neighbor(i,d,n=N){const x=i%n+DX[d],y=Math.floor(i/n)+DY[d];return x<0||x>=n||y<0||y>=n?-1:y*n+x;}
+export function networkCheck(board){const n=Math.sqrt(board.length);const seen=new Set([0]),queue=[0];let leaks=0;const openEnds=[];for(let i=0;i<board.length;i++)for(let d=0;d<4;d++)if(board[i]&DIR[d]){const j=neighbor(i,d,n);if(j<0||!(board[j]&DIR[(d+2)%4])){leaks++;openEnds.push({i,d});}}while(queue.length){const i=queue.shift();for(let d=0;d<4;d++)if(board[i]&DIR[d]){const j=neighbor(i,d,n);if(j>=0&&(board[j]&DIR[(d+2)%4])&&!seen.has(j)){seen.add(j);queue.push(j);}}}return {seen,leaks,openEnds,won:seen.size===board.length&&leaks===0};}
+const reflection=[[1,0,3,2],[3,2,1,0]]; // slash, backslash
+export function trace(board,walls,sources,n=9){return sources.map(e=>{let i=e.i,d=e.d,won=false,points=[i],seen=new Set();for(let k=0;k<n*n*4+1;k++){const key=i+':'+d;if(seen.has(key))break;seen.add(key);const j=neighbor(i,d,n);if(j<0)break;points.push(j);if(walls.includes(j))break;if(sources.some(t=>t.target===j)){won=j===e.target;break;}if(sources.some(t=>t.i===j))break;if(board[j]!==undefined)d=reflection[board[j]][d];i=j;}return {...e,points,won};});}

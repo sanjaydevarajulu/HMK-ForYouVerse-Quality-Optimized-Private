@@ -1,0 +1,2 @@
+Models ['princess-123-low.glb']
+PASS generated Journey B stage 32 without speculative Cherry requests

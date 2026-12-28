@@ -1,0 +1,23 @@
+http://127.0.0.1:3131 • rehearsal only • day 1
+PASS public routes and local owner view
+PASS portrait choose A cancel and confirm B
+PASS canvas ready 116.8
+metrics [45, 900, 10499.5, 46, 3380017]
+controls ['தமிழ்', 'Account', 'Sign out', 'Map', 'Shop', 'Avatar', 'Diary', 'Gifts', 'Keys', 'Settings', 'Music: ON', '✧  Explore', '', '☰ Menu', 'Effects']
+PASS landscape canvas and no API cache
+Terminated
+http://127.0.0.1:3131 • rehearsal only • day 1
+PASS A entered
+PASS same renderer through four Settings cycles
+circuit moved
+optics moved
+PASS UI puzzle, key, private question, review, confirmed victory
+PASS returning player after refresh
+Terminated
+http://127.0.0.1:3131 • rehearsal only • day 1
+PASS delayed 401 refresh and concurrent frame callbacks
+PASS lost confirmation ACK resolved by receipt
+PASS offline IndexedDB queue, account switch and replay
+PASS independent browser context canonical load and stale revision rejection
+Terminated
+

@@ -1,0 +1,7 @@
+-- Placeholder seed. Private questions and invitations are applied with:
+--   node tools/supabase-seed.mjs apply --owner <auth-user-uuid> --invite <auth-user-uuid>
+-- To bootstrap an owner/invite by hand in the SQL editor, replace the UUID(s):
+-- insert into public.hmk_docs(path,data) values
+--   ('roles/00000000-0000-0000-0000-000000000000','{"active":true,"role":"owner"}'::jsonb),
+--   ('invited/00000000-0000-0000-0000-000000000000','{"enabled":true}'::jsonb)
+-- on conflict (path) do update set data=excluded.data, updated_at=now();

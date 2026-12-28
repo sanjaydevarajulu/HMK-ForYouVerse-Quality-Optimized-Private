@@ -1,0 +1,8 @@
+
+> her-magical-kingdom-v123@1.2.3 test:rules
+> node tests/cloud.mjs
+
+PASS unmodified rules, first lock, competing transactions, relogin, immutable fields, membership, list & forged completion denials
+PASS simulated IST day 1 both exact prompts, key, schedule, opposite bank denial, atomic Unicode answer, retries, second device, owner-only access
+PASS simulated IST day 85 both exact prompts, key, schedule, opposite bank denial, atomic Unicode answer, retries, second device, owner-only access
+

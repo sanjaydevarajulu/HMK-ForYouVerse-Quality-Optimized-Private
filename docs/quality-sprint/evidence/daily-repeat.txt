@@ -1,0 +1,6 @@
+PASS A entered
+PASS same renderer through four Settings cycles
+circuit moved
+optics moved
+PASS UI puzzle, key, private question, review, confirmed victory
+PASS returning player after refresh

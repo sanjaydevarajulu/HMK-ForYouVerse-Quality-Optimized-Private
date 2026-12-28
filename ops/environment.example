@@ -1,0 +1,12 @@
+# Sample only. No values from a live account. Build variables (Supabase edition)
+HMK_ORIGIN=https://staging.foryouverse.in
+HMK_QA=off
+HMK_SUPABASE_URL=https://YOUR-PROJECT-REF.supabase.co
+HMK_SUPABASE_ANON_KEY=REPLACE_WITH_ANON_OR_PUBLISHABLE_KEY
+# API bindings (functions/api/v1 or server/supabase-local.mjs). Never expose DATABASE_URL or RECEIPT_SECRET to the browser.
+MODE=staging
+ORIGIN=https://staging.foryouverse.in
+SUPABASE_URL=https://YOUR-PROJECT-REF.supabase.co
+SUPABASE_ANON_KEY=REPLACE_WITH_ANON_OR_PUBLISHABLE_KEY
+# Secret binding DATABASE_URL (Postgres pooler connection string), RECEIPT_SECRET (>=32 chars), optional PUSH_SECRET
+# Optional staging allowlist: TESTERS=comma,separated,auth,uids

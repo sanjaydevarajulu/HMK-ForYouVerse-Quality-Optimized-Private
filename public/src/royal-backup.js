@@ -1,0 +1,8 @@
+import {initial} from './rules.js';
+const progressKey='hmk-qa-expert-all85-v1';
+const puzzleKey=n=>n===1?'hmk-expert-level1-v1':`hmk-expert-all85-v1-level-${n}`;
+const record=v=>v&&typeof v==='object'&&!Array.isArray(v);
+const levelMap=(v,p)=>record(v)&&Object.entries(v).every(([k,x])=>/^[1-9][0-9]?$/.test(k)&&+k<=85&&p(x));
+export function validateBackup(b){if(!record(b)||b.format!=='hmk-backup-v1'||!record(b.state)||!record(b.puzzles))return false;const s=b.state;return levelMap(s.done,x=>Number.isInteger(x)&&x>=1&&x<=3)&&levelMap(s.miniDone,x=>x===true)&&levelMap(s.attempts,x=>record(x)&&Number.isInteger(x.total)&&x.total>=0&&Number.isInteger(x.session)&&x.session>=0&&Number.isFinite(x.until))&&['stars','lifetime','gems','lives'].every(k=>Number.isInteger(s[k])&&s[k]>=0)&&Array.isArray(s.owned)&&s.owned.every(x=>typeof x==='string')&&Object.entries(b.puzzles).every(([k,v])=>Array.from({length:85},(_,i)=>puzzleKey(i+1)).includes(k)&&typeof v==='string'&&v.length<100000);}
+export function exportBackup(state,storage=localStorage){const puzzles={};for(let n=1;n<=85;n++){const k=puzzleKey(n),v=storage.getItem(k);if(v!==null)puzzles[k]=v;}return {format:'hmk-backup-v1',state,puzzles};}
+export function restoreBackup(b,storage=localStorage){if(!validateBackup(b))throw Error('Invalid kingdom backup.');const keys=[progressKey,...Array.from({length:85},(_,i)=>puzzleKey(i+1))],old=keys.map(k=>[k,storage.getItem(k)]);try{for(const k of keys)storage.removeItem(k);for(const [k,v] of Object.entries(b.puzzles))storage.setItem(k,v);const s={...initial(),...b.state};storage.setItem(progressKey,JSON.stringify(s));return s;}catch(e){for(const [k,v] of old)try{v===null?storage.removeItem(k):storage.setItem(k,v);}catch{}throw e;}}

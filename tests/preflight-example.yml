@@ -1,0 +1,26 @@
+# Reference for a private, protected job. Never run on untrusted changes.
+name: Private release rehearsal
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  verify:
+    environment: restricted-rehearsal
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.3
+      - run: npm ci --ignore-scripts
+      - name: Restore split base64 bank bindings in protected workspace
+        env:
+          FIRST: ${{ secrets.HMK_BANK_FIRST }}
+          LAST: ${{ secrets.HMK_BANK_LAST }}
+        run: |
+          umask 077
+          mkdir -p private
+          printf '%s%s' "$FIRST" "$LAST" | base64 -d > private/journey-questions.json
+      - run: sh ops/preflight.sh

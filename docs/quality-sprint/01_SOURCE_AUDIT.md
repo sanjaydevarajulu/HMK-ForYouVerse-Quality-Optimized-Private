@@ -1,0 +1,14 @@
+# Source Audit
+
+**Scope limited by source availability.** The requested HMK-ForYouVerse-Staging-Private.zip and Windows C:\HMK were unavailable. The actual checkpoint is HMK-P01-P17-Private.zip, SHA-256 2b3cb69034de12ebe2aade13e1a1a0dd40ab24f960fec40735e99f1c7082c201. This is an independent development branch. Keep it separate from the December staging folder. Unseen owner edits and Cloudflare binding adapters cannot be certified or replaced here.
+
+The extracted candidate has no Git metadata or local environment files. The original archive remains untouched, with 250 hashes in evidence/original.sha256. SHA256SUMS at the root covers this delivery. The parent rehearsal profile was never imported. Restore the previous archive in another folder to roll back. Keep .rehearsal.local and any IndexedDB outboxes with the profile that created them. Do not clear browser storage to roll back.
+
+## Execution map
+
+- START-WINDOWS.cmd and START-MAC-LINUX.sh run Node. ops/build.mjs local selects ops/local-login.js and server/local.mjs hosts a synthetic practice account on loopback. tools/local.py serves the older public sandbox on port 3122. Its QA hooks and old root Firestore rules are historical.
+- React 19 native modules start at play/index.html and play/src/main.js. React and Three r180 resolve through the local vendor import map. overlay/src/login.js owns hosted Google identity, overlay/src/sync.js owns API calls, receipt lookup, UID outbox and checkpoints. server/domain.mjs owns progression. Server terrain matches the prefix of public/src/sakura-map.js.
+- overlay/src/world.js owns the scene, camera, character, activity anchors and frame callback. public/src/expedition.js drives the tour with overlay/src/awakening.js. public/src/world-design.js, activities.js, strawberry-town.js and love-park.js remain design sources. See 08 for view findings.
+- Pages Functions enter functions/api/v1/[[path]].js. server/http.mjs dispatches authenticated commands. server/cloud.mjs validates environment and handles Firestore REST. firebase.candidate.json, server/firestore.rules and server/firestore.indexes.json identify the candidate policy. site/admin/owner.js uses generated admin/identity.js. site/sw.js retires the old root service worker. overlay/sw.js controls play only.
+- Private input, seed tools, owner recovery, tests and documentation stay outside static deployment. The supplied bank digest is pinned and all 170 records validate. No gameplay, terrain, reward or calendar migration is included. Assets can be referenced dynamically by tier and scene, so no asset was deleted based on a text search.
+- Missing historical docs/results/baseline.txt was recovered verbatim from the adjacent HMK-next workspace. It is the old layout fixture used by tests/v123.mjs. Contemporary measurements are separate in 11.

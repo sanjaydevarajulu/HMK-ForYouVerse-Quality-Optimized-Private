@@ -1,0 +1,58 @@
+
+> her-magical-kingdom-v123@1.2.3 test
+> node tests/gate.mjs && node tests/v123.mjs && node tests/regression.mjs && node tests/package.mjs
+
+PASS all V123 states, indefinite wait, stale lookup barrier, cancel, early/double confirm, failed write, retry, world hold, gameplay barrier, both routes, interrupted return, reduced motion and skip
+PASS UID isolation, legacy copy, old star retention, idempotent merge, backup isolation, QA hostname boundary and launch gate
+PASS 170 original question records, dates and midnight boundaries, 85 trial proofs, 255 stars, 12 gems and birthday completion
+Peak degrees per second 116
+Rail 0.45 max units/s 30.87 min tree axis distance below canopy 2.40
+Peak degrees per second 116
+Rail 0.78 max units/s 30.87 min tree axis distance below canopy 2.40
+Peak degrees per second 116
+Rail 1 max units/s 30.87 min tree axis distance below canopy 2.40
+Peak degrees per second 116
+Rail 1.67 max units/s 30.87 min tree axis distance below canopy 2.40
+Peak degrees per second 116
+Rail 2.3 max units/s 30.87 min tree axis distance below canopy 2.40
+PASS low 14652 triangles, 50 joints, normalized weights, 3 clips and Smile Sad Surprise Blink Wide Sit
+PASS medium 27616 triangles, 50 joints, normalized weights, 3 clips and Smile Sad Surprise Blink Wide Sit
+PASS high 61904 triangles, 50 joints, normalized weights, 3 clips and Smile Sad Surprise Blink Wide Sit
+PASS candidate 85 circuit/laser/code transitions, keys, gating, QA, IST, cooldown, recovery, stamp idempotence, other hunts
+PASS 129 public files, source syntax, original bank and rig hashes, question isolation, 123 unique local PWA entries
+PASS 11 terrain routes, water boundaries, both arches and observation deck
+PASS maze waypoints and manual movement away from Petal Gate
+PASS identity, branch race, calendar boundaries, checkpoint, puzzle and wallet denial
+PASS 170 question IDs/dates, 510 trial accepts, five-guess reset, immutable multiline answers, receipts, capped gifts and purchases
+PASS 22 activity lifecycles and replays, five recovery reservations, owner adjustment and revocation
+PASS encrypted synthetic restore, wrong key, corruption, wrong environment, quarantine, Firestore value codec
+PASS local RS256/JWK and denial, HTTP origin, size, UID scope, no-store, QA exclusion
+PASS private memory scope, owner day pagination, encrypted push opt-out, UTC timing, lease, retry and expiry logic
+PASS mocked account lookup, disabled user and revoked session denial
+PASS 6 rejected environment builds
+local 0e61d0ce3696f3df 142 allowlisted files. Review only.
+local 0e61d0ce3696f3df 142 allowlisted files. Review only.
+PASS local deterministic manifests, asset and module graph checks
+staging dae9e6621b1e6af5 143 allowlisted files. Review only.
+staging dae9e6621b1e6af5 143 allowlisted files. Review only.
+PASS staging deterministic manifests, asset and module graph checks
+PASS JS syntax
+Local preflight passed. Live release remains on hold.
+PASS emulator 48 denied direct operations
+PASS isolated REST transactions, ordered trials, answer replay, encrypted profile restore into second emulator namespace
+http://127.0.0.1:3131 • rehearsal only • day 1
+PASS public routes and local owner view
+PASS portrait choose A cancel and confirm B
+PASS canvas ready 48.4
+metrics [43, 266.7000000000007, 3033.2000000000044, 15, 3415600]
+PASS landscape canvas and no API cache
+http://127.0.0.1:3131 • rehearsal only • day 1
+PASS A entered
+circuit moved
+optics moved
+PASS UI puzzle, key, private question, review, confirmed victory
+PASS returning player after refresh
+http://127.0.0.1:3131 • rehearsal only • day 1
+PASS lost confirmation ACK resolved by receipt
+PASS offline IndexedDB queue, account switch and replay
+PASS independent browser context canonical load and stale revision rejection

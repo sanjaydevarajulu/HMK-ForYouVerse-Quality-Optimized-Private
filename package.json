@@ -1,0 +1,26 @@
+{
+  "name": "her-magical-kingdom-v123",
+  "version": "1.2.3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/gate.mjs && node tests/v123.mjs && node tests/regression.mjs && node tests/package.mjs && node tests/supabase.mjs",
+    "test:rules": "node tests/supabase.mjs",
+    "test:supabase": "node tests/supabase.mjs",
+    "vendor": "node tools/vendor.mjs",
+    "start": "node ops/build.mjs local && node server/local.mjs",
+    "start:supabase": "node tools/supabase-dev.mjs",
+    "test:candidate": "node tests/candidate.mjs",
+    "build:dev": "node ops/build.mjs dev",
+    "build:staging": "node ops/build.mjs staging",
+    "build:production": "node ops/build.mjs production"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.121.0",
+    "esbuild": "0.25.12",
+    "pg": "8.23.1",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "three": "0.180.0"
+  }
+}

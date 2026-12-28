@@ -1,0 +1,11 @@
+PASS 6 rejected environment builds
+PASS local deterministic manifests, asset and module graph checks
+PASS staging deterministic manifests, asset and module graph checks
+PASS production deterministic manifests, asset and module graph checks
+PASS JS syntax
+staging e7674807e78c3e07 145 allowlisted files. Review only.
+PASS local 86e75abe99166837 144 bytes verified against manifest, environment, no private bank, API parity
+PASS staging e7674807e78c3e07 145 bytes verified against manifest, environment, no private bank, API parity
+PASS production 932033e3cf16d612 145 bytes verified against manifest, environment, no private bank, API parity
+Private seed validation 170 records, bank 3ce593b504a6f991cd987f56e5b9e119ededd58a409a130a46f7ea90e4d911e1
+

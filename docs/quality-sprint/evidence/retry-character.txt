@@ -1,0 +1,3 @@
+ACTIVITY ['wish', True, 3.544999999999999, 'WISH', None]
+ACTIVITY ['dream-swing', True, 3.544999999999999, 'SWING', 0]
+PASS character inspection, Wish Tree and seat pivot

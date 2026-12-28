@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Kingdom · Owner</title><link rel="stylesheet" href="/theme.css">
+<main><small id="mode"></small><h1>Kingdom records</h1><p id="status" role="status">Checking access…</p>
+<form hidden><label>Player UID <input name="uid" required pattern="[a-zA-Z0-9_\-]{1,128}"></label>
+<label>Action <select name="action"><option>view</option><option>history</option><option>approve</option><option>revoke</option><option>adjust</option><option>clearCheckpoint</option></select></label>
+<label>Reason <select name="reason"><option>support</option><option>invitation</option><option>security</option><option>correction</option></select></label>
+<label>Stars change <input type="number" min="-100" max="100" value="0" name="stars"></label><label>Gems change <input type="number" min="-100" max="100" value="0" name="gems"></label>
+<button>Preview</button></form>
+<pre id="result"></pre><button hidden id="next">Next days</button> <button hidden id="commit">Confirm change</button> <button hidden id="export">Export redacted JSON</button>
+<p>Provider quotas and backup health unavailable.</p><a href="/play/">Return to sign-in</a></main><script type="module" src="owner.js"></script></html>

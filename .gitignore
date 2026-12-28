@@ -1,0 +1,10 @@
+private/
+node_modules/
+node_modules
+*.local
+
+build/
+*.local.tmp
+.env*
+.dev.vars*
+*.enc

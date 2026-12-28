@@ -1,0 +1,42 @@
+added 94 packages in 27s
+└─┬ firebase@11.10.0
+  └─┬ @firebase/firestore@4.8.0
+PASS 6 rejected environment builds
+PASS local deterministic manifests, asset and module graph checks
+PASS staging deterministic manifests, asset and module graph checks
+PASS production deterministic manifests, asset and module graph checks
+PASS JS syntax
+PASS identity, branch race, calendar boundaries, checkpoint, puzzle and wallet denial
+PASS 170 question IDs/dates, 510 trial accepts, five-guess reset, immutable multiline answers, receipts, capped gifts and purchases
+PASS 22 activity lifecycles and replays, five recovery reservations, owner adjustment and revocation
+PASS encrypted synthetic restore, wrong key, corruption, wrong environment, quarantine, Firestore value codec
+PASS local RS256/JWK and denial, HTTP origin, size, UID scope, no-store, QA exclusion
+PASS private memory scope, owner day pagination, encrypted push opt-out, UTC timing, lease, retry and expiry logic
+PASS mocked account lookup, disabled user and revoked session denial
+PASS all V123 states, indefinite wait, stale lookup barrier, cancel, early/double confirm, failed write, retry, world hold, gameplay barrier, both routes, interrupted return, reduced motion and skip
+PASS UID isolation, legacy copy, old star retention, idempotent merge, backup isolation, QA hostname boundary and launch gate
+PASS 170 original question records, dates and midnight boundaries, 85 trial proofs, 255 stars, 12 gems and birthday completion
+Peak degrees per second 116
+Rail 0.45 max units/s 30.87 min tree axis distance below canopy 2.40
+Peak degrees per second 116
+Rail 0.78 max units/s 30.87 min tree axis distance below canopy 2.40
+Peak degrees per second 116
+Rail 1 max units/s 30.87 min tree axis distance below canopy 2.40
+Peak degrees per second 116
+Rail 1.67 max units/s 30.87 min tree axis distance below canopy 2.40
+Peak degrees per second 116
+Rail 2.3 max units/s 30.87 min tree axis distance below canopy 2.40
+PASS low 14652 triangles, 50 joints, normalized weights, 3 clips and Smile Sad Surprise Blink Wide Sit
+PASS medium 27616 triangles, 50 joints, normalized weights, 3 clips and Smile Sad Surprise Blink Wide Sit
+PASS high 61904 triangles, 50 joints, normalized weights, 3 clips and Smile Sad Surprise Blink Wide Sit
+PASS <branch> 85 circuit/laser/code transitions, keys, gating, QA, IST, cooldown, recovery, stamp idempotence, other hunts
+PASS 129 public files, source syntax, original bank and rig hashes, question isolation, 123 unique local PWA entries
+PASS 11 terrain routes, water boundaries, both arches and observation deck
+PASS maze waypoints and manual movement away from Petal Gate
+PASS synthetic origins, isolation and maintenance response
+PASS adaptive cooldown, blocked samples, ride endpoints, blur, keyboard release and distance [
+Camera follow step to 90% in milliseconds 300 217
+PASS shared source ownership, final abort, retries and byte cap
+staging 4279c8726a094937 145 allowlisted files. Review only.
+✨ Compiled Worker successfully
+COMPLETE

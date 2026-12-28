@@ -1,0 +1,4 @@
+http://127.0.0.1:3131 • rehearsal only • day 32
+Models ['princess-123-low.glb']
+PASS generated Journey B stage 32 without speculative Cherry requests
+

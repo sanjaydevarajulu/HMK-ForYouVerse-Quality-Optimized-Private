@@ -1,0 +1,1 @@
+PASS two interrupted rig requests, visible retry, one new request and usable selection

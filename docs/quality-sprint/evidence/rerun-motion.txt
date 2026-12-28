@@ -1,0 +1,9 @@
+sample 0
+sample 12
+sample 24
+sample 36
+sample 48
+sample 60
+sample 72
+sample 84
+PASS 96 stepped game canvas frames

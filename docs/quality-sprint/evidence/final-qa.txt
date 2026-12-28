@@ -1,0 +1,8 @@
+verify:0
+trace:0
+restore:0
+suite:1
+offline:0
+moving:0
+daily:0
+outbox:0

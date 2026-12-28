@@ -1,0 +1,2 @@
+checkpoint response probe {'frames': 1, 'changes': 1, 'http': 200, 'start': 177984.5, 'end': 189987.29999999993}
+PASS avatar moved before delayed checkpoint acknowledgement

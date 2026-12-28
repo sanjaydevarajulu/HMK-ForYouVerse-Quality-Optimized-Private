@@ -1,0 +1,5 @@
+PASS public routes and local owner view
+PASS portrait choose A cancel and confirm B
+PASS canvas ready 138.9
+metrics [48, 666.5, 17049.29999999999, 21, 3328664]
+PASS landscape canvas and no API cache

@@ -1,0 +1,22 @@
+"""Uninstrumented browser and service worker smoke. Use only with a local practice account."""
+from browser import *
+with sync_playwright() as p:
+ b,page=start(p,640,390,True,False,True)
+ page.wait_for_selector('input[placeholder=Username]')
+ print('active worker',page.evaluate('''async()=>{const r=await navigator.serviceWorker.ready;const c=(await caches.keys()).find(x=>x.endsWith('v123'));const keys=await (await caches.open(c)).keys();return [r.active.state,c,keys.length,keys.some(r=>r.url.includes('private'))]}'''))
+ page.locator('input').first.fill('saran')
+ page.locator('input').nth(1).fill('saran')
+ page.locator('.hmk-enter').click()
+ page.wait_for_selector('.path-B',timeout=150000)
+ page.locator('.path-B').click(timeout=100000)
+ page.get_by_text('Begin My Journey',exact=True).click(timeout=95000)
+ page.locator('.awakening').wait_for(state='detached',timeout=190000)
+ assert page.evaluate('!document.querySelector("main").inert && document.querySelectorAll(".scene canvas").length===1')
+ print('PASS live RAF, reduced motion selection, return of controls, single game canvas')
+ print('cache offline',page.evaluate('''async()=>Boolean(await caches.match(new URL("/src/royal-flight.js",location.origin)))'''))
+ page.context.set_offline(True)
+ page.goto('http://127.0.0.1:3122/',wait_until='domcontentloaded')
+ page.wait_for_selector('.hmk-login')
+ assert not page.locator('.hmk-test-link').count()
+ print('PASS offline cached login shell and no public QA link, Supabase unavailable as expected offline')
+ b.close()

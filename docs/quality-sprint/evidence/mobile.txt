@@ -1,0 +1,16 @@
+ready [-13.587603618529938, 0.13, 14.524457594715992]
+gesture and camera sequence [['travelling', 'cancelled'], [-13.426252764481609, 0.13, 14.551869340465121], 'none']
+PASS suspended frame count, resumed rendering and rotation
+PASS context restoration
+transition 3 [{'geometries': 93, 'textures': 24}, 46672470]
+transition 4 [{'geometries': 92, 'textures': 24}, 55915270]
+transition 5 [{'geometries': 103, 'textures': 24}, 46397921]
+transition 1 [{'geometries': 118, 'textures': 24}, 60068080]
+transition 2 [{'geometries': 91, 'textures': 25}, 49729430]
+transition 0 [{'geometries': 112, 'textures': 30}, 97557072]
+transition 3 [{'geometries': 93, 'textures': 24}, 63807517]
+transition 4 [{'geometries': 92, 'textures': 24}, 77812882]
+transition 5 [{'geometries': 103, 'textures': 24}, 57536945]
+transition 0 [{'geometries': 112, 'textures': 30}, 91599447]
+PASS ten actual world transitions, one canvas and final removal
+

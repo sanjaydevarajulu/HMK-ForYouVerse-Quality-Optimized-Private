@@ -1,0 +1,10 @@
+PASS login width 320 568
+PASS login width 360 800
+PASS login width 390 844
+PASS login width 430 932
+PASS login width 740 390
+PASS login width 768 1024
+PASS login width 1366 768
+PASS login width 1920 1080
+PASS initial cache 6
+PASS offline recovery UI
